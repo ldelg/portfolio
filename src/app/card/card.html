@@ -1,0 +1,45 @@
+<section class="container page">
+  <header class="intro">
+    <h1>{{ t().title }}</h1>
+    <p>{{ t().intro }}</p>
+  </header>
+
+  <article class="biz">
+    <div class="details">
+      <span class="mark" aria-hidden="true">LDG</span>
+      <h2>{{ profile.name }}</h2>
+      <p class="role">{{ profile.title }}<br />Full Stack · Angular</p>
+      <ul>
+        <li>
+          <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+        </li>
+        <li>
+          <a [href]="profile.linkedin" target="_blank" rel="noopener"
+            >linkedin.com/in/luca-del-grosso</a
+          >
+        </li>
+        <li>
+          <a [href]="url()">{{ displayUrl }}</a>
+        </li>
+      </ul>
+    </div>
+    <figure class="qr">
+      <svg
+        [attr.viewBox]="'-2 -2 ' + (qr().size + 4) + ' ' + (qr().size + 4)"
+        role="img"
+        [attr.aria-label]="t().scan + ' ' + url()"
+      >
+        <rect x="-2" y="-2" width="100%" height="100%" fill="#fff" />
+        <path [attr.d]="qr().path" fill="#1f1b16" />
+      </svg>
+      <figcaption>{{ t().scan }}</figcaption>
+    </figure>
+  </article>
+
+  <div class="actions">
+    <a class="button" [href]="vcard()" download="luca-del-grosso.vcf">{{ t().save }}</a>
+    <button class="button ghost" type="button" (click)="print()">{{ t().print }}</button>
+    <app-info-tip [text]="t().printTip" />
+  </div>
+  <a class="text-link back" [routerLink]="['/', i18n.lang()]">← {{ t().back }}</a>
+</section>
