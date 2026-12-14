@@ -90,7 +90,7 @@ export const en = {
       capgemini: {
         period: 'Jun 2024 – May 2026',
         place: 'Remote',
-        role: 'Web Developer',
+        role: 'Senior Web Developer',
         org: 'Capgemini',
         text: 'Angular 19/20 apps for public and private sector clients, with international teams and tight deadlines.',
         points: [

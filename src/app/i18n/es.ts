@@ -92,7 +92,7 @@ export const es: Dictionary = {
       capgemini: {
         period: 'jun 2024 – may 2026',
         place: 'En remoto',
-        role: 'Web Developer',
+        role: 'Senior Web Developer',
         org: 'Capgemini',
         text: 'Aplicaciones Angular 19/20 para clientes públicos y privados, en equipos internacionales y con plazos ajustados.',
         points: [
