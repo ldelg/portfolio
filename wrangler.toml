@@ -1,0 +1,3 @@
+name = "lucadelgrosso"
+pages_build_output_dir = "dist/portfolio/browser"
+compatibility_date = "2026-12-01"

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://lucadelgrosso.pages.dev/en/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lucadelgrosso.pages.dev/it/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucadelgrosso.pages.dev/es/" />
+  </url>
+  <url>
+    <loc>https://lucadelgrosso.pages.dev/it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucadelgrosso.pages.dev/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucadelgrosso.pages.dev/es/" />
+  </url>
+  <url>
+    <loc>https://lucadelgrosso.pages.dev/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucadelgrosso.pages.dev/en/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://lucadelgrosso.pages.dev/it/" />
+  </url>
+  <url><loc>https://lucadelgrosso.pages.dev/en/card/</loc></url>
+  <url><loc>https://lucadelgrosso.pages.dev/it/card/</loc></url>
+  <url><loc>https://lucadelgrosso.pages.dev/es/card/</loc></url>
+</urlset>
