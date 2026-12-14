@@ -296,7 +296,7 @@ export const es: Dictionary = {
     github: 'GitHub',
     eyebrow: 'Contacto',
     title: 'Hablemos',
-    text: 'Abierto a puestos interesantes, proyectos freelance y una buena conversación sobre Angular. El email es la forma más rápida de contactarme.',
+    text: 'Abierto a puestos interesantes y proyectos freelance. El email es la forma más rápida de contactarme.',
     linkedin: 'Conecta en LinkedIn',
     card: 'Tarjeta de visita digital',
   },

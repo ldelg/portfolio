@@ -295,7 +295,7 @@ export const en = {
     github: 'GitHub',
     eyebrow: 'Contact',
     title: 'Let’s talk',
-    text: 'Open to interesting roles, freelance work and a good conversation about Angular. Email is the quickest way to reach me.',
+    text: 'Open to interesting roles and freelance work. Email is the quickest way to reach me.',
     linkedin: 'Connect on LinkedIn',
     card: 'Digital business card',
   },
