@@ -1,0 +1,11 @@
+<a class="skip" [routerLink]="[]" fragment="main">{{ i18n.t().nav.skip }}</a>
+<app-header />
+<main id="main" tabindex="-1">
+  <router-outlet />
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© {{ year }} {{ profile.name }}</span>
+    <a [href]="profile.repo" rel="noopener" target="_blank">{{ i18n.t().footer.source }}</a>
+  </div>
+</footer>

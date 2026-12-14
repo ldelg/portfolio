@@ -1,0 +1,55 @@
+:host {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font: italic 600 0.7rem/1 var(--serif);
+  cursor: help;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+[role='tooltip'] {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  right: -0.5rem;
+  z-index: 20;
+  width: max-content;
+  max-width: min(17rem, 80vw);
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  font: 400 0.8rem/1.45 var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: start;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.25rem);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+button:hover + [role='tooltip'],
+button:focus-visible + [role='tooltip'],
+.open {
+  opacity: 1;
+  transform: none;
+}
