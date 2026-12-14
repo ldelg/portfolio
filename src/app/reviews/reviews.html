@@ -1,0 +1,102 @@
+<header class="section-head reveal">
+  <p class="eyebrow">{{ t().eyebrow }}</p>
+  <h2>{{ t().title }}</h2>
+  <p>{{ t().intro }}</p>
+</header>
+
+<div class="layout">
+  <div class="wall" aria-live="polite">
+    @if (loading()) {
+      <p class="muted">{{ t().loading }}</p>
+    } @else {
+      @for (review of reviews(); track review.id) {
+        <figure class="quote reveal">
+          <blockquote>{{ review.body }}</blockquote>
+          <figcaption>
+            @if (review.linkedin_url) {
+              <a
+                [href]="review.linkedin_url"
+                target="_blank"
+                rel="noopener nofollow"
+                [attr.aria-label]="t().profile + ' ' + review.name"
+                >{{ review.name }} ↗</a
+              >
+            } @else {
+              <strong>{{ review.name }}</strong>
+            }
+            @if (review.role) {
+              <span>{{ review.role }}</span>
+            }
+          </figcaption>
+        </figure>
+      } @empty {
+        <div class="empty reveal">
+          <span class="glyph" aria-hidden="true">“</span>
+          <h3>{{ t().emptyTitle }}</h3>
+          <p>{{ t().emptyText }}</p>
+        </div>
+      }
+    }
+  </div>
+
+  <form class="review-form reveal" (submit)="send($event)" novalidate>
+    <h3>
+      {{ t().formTitle }}
+      <app-info-tip [text]="t().formTip" />
+    </h3>
+
+    @if (status() === 'sent') {
+      <p class="notice success" role="status">{{ t().sent }}</p>
+    } @else {
+      <label>
+        <span>{{ t().name }}</span>
+        <input [formField]="form.name" autocomplete="name" />
+        @if (error(form.name()); as message) {
+          <small class="error">{{ message }}</small>
+        }
+      </label>
+      <label>
+        <span
+          >{{ t().role }} <small>({{ t().optional }})</small></span
+        >
+        <input [formField]="form.role" autocomplete="organization-title" />
+        @if (error(form.role()); as message) {
+          <small class="error">{{ message }}</small>
+        }
+      </label>
+      <label>
+        <span>{{ t().body }}</span>
+        <textarea [formField]="form.body" rows="5"></textarea>
+        @if (error(form.body()); as message) {
+          <small class="error">{{ message }}</small>
+        }
+      </label>
+      <label>
+        <span>
+          {{ t().linkedin }} <small>({{ t().optional }})</small>
+          <app-info-tip [text]="t().linkedinTip" />
+        </span>
+        <input
+          [formField]="form.linkedin"
+          type="url"
+          inputmode="url"
+          placeholder="https://www.linkedin.com/in/…"
+        />
+        @if (error(form.linkedin()); as message) {
+          <small class="error">{{ message }}</small>
+        }
+      </label>
+      <label class="trap" aria-hidden="true">
+        Website
+        <input [formField]="form.website" tabindex="-1" autocomplete="off" />
+      </label>
+
+      @if (status() === 'failed' || status() === 'closed') {
+        <p class="notice" role="alert">{{ status() === 'failed' ? t().failed : t().closed }}</p>
+      }
+      <button class="button" type="submit" [disabled]="form().submitting()">
+        {{ t().submit }}
+      </button>
+    }
+  </form>
+</div>
