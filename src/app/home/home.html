@@ -91,17 +91,56 @@
       <p>{{ t().projects.intro }}</p>
     </header>
 
+    <div class="cases">
+      @for (project of featured; track project.id; let i = $index) {
+        @let p = t().projects.items[project.id];
+        <article class="case reveal">
+          <div class="case-intro">
+            <p class="kind">
+              <span class="index">0{{ i + 1 }}</span> {{ p.kind }}
+            </p>
+            <h3>{{ p.name }}</h3>
+            <p class="pitch">{{ p.pitch }}</p>
+            <p class="story">{{ p.story }}</p>
+            <ul class="chips">
+              @for (tag of project.stack; track tag) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+            <div class="links">
+              @for (link of project.links; track link.href) {
+                <a [href]="link.href" target="_blank" rel="noopener"
+                  >{{ t().projects[link.kind] }} ↗</a
+                >
+              }
+            </div>
+          </div>
+          <ul class="highlights">
+            @for (item of p.highlights; track item.lead) {
+              <li>
+                <strong>{{ item.lead }}</strong>
+                <span>{{ item.text }}</span>
+              </li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+
     <div class="projects">
-      @for (project of projects; track project.id; let i = $index) {
+      @for (project of projects; track project.id) {
         @let p = t().projects.items[project.id];
         <article class="project reveal">
-          <span class="index" aria-hidden="true">0{{ i + 1 }}</span>
           <p class="kind">{{ p.kind }}</p>
           <h3>{{ p.name }}</h3>
-          <p>{{ p.text }}</p>
-          <ul class="points">
-            @for (point of p.points; track point) {
-              <li>{{ point }}</li>
+          <p class="pitch">{{ p.pitch }}</p>
+          <p class="story">{{ p.story }}</p>
+          <ul class="highlights compact">
+            @for (item of p.highlights; track item.lead) {
+              <li>
+                <strong>{{ item.lead }}</strong>
+                <span>{{ item.text }}</span>
+              </li>
             }
           </ul>
           <ul class="chips">
@@ -110,12 +149,9 @@
             }
           </ul>
           <div class="links">
-            @if (project.url) {
-              <a [href]="project.url" target="_blank" rel="noopener">{{ t().projects.visit }} ↗</a>
-            }
-            @if (project.repo) {
-              <a [href]="project.repo" target="_blank" rel="noopener"
-                >{{ t().projects.source }} ↗</a
+            @for (link of project.links; track link.href) {
+              <a [href]="link.href" target="_blank" rel="noopener"
+                >{{ t().projects[link.kind] }} ↗</a
               >
             }
           </div>
@@ -127,10 +163,10 @@
     <div class="small-projects">
       @for (project of smallProjects; track project.id) {
         @let p = t().projects.items[project.id];
-        <a class="small reveal" [href]="project.repo" target="_blank" rel="noopener">
+        <a class="small reveal" [href]="project.href" target="_blank" rel="noopener">
           <span class="kind">{{ p.kind }}</span>
           <strong>{{ p.name }} ↗</strong>
-          <span>{{ p.text }}</span>
+          <span>{{ p.pitch }}</span>
           <ul class="chips">
             @for (tag of project.stack; track tag) {
               <li>{{ tag }}</li>

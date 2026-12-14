@@ -35,10 +35,10 @@ export const es: Dictionary = {
     route: 'El camino hasta hoy',
     stops: [
       { year: '2016', place: 'Londres', what: 'Hoteles' },
-      { year: '2020', place: 'Viena', what: 'Atención al cliente' },
-      { year: '2021', place: 'Barcelona', what: 'Dev Angular' },
-      { year: '2024', place: 'En remoto', what: 'Capgemini' },
-      { year: '2026', place: 'Hoy', what: 'Full stack · NTT DATA' },
+      { year: '2020', place: 'Viena', what: 'Bitpanda · Atención al cliente' },
+      { year: '2021', place: 'Barcelona', what: 'Bitpanda · Desarrollador Angular' },
+      { year: '2024', place: 'En remoto', what: 'Capgemini · Senior web dev' },
+      { year: '2026', place: 'Hoy', what: 'NTT DATA · Full stack' },
     ],
     stats: [
       { value: '5+', label: 'años trabajando con Angular' },
@@ -117,50 +117,116 @@ export const es: Dictionary = {
   projects: {
     eyebrow: 'Proyectos',
     title: 'Lo que construyo y mantengo',
-    intro: 'Productos propios que diseño, desarrollo, lanzo y mantengo de principio a fin.',
+    intro:
+      'Productos que llevo de principio a fin: arquitectura, front end, back end, pipelines de datos, CI y usuarios reales.',
     visit: 'Visitar web',
     source: 'Código fuente',
+    play: 'Google Play',
     more: 'Proyectos más pequeños',
     items: {
       assets: {
         name: 'Assets Scanner',
-        kind: 'SaaS · Escáner de mercado',
-        text: 'Analiza cripto, acciones y ETF en busca de setups técnicos, con gráficos, watchlists y alertas.',
-        points: [
-          'Web app en Angular 21',
-          'Escáner en Python con tareas programadas',
-          'Supabase para autenticación y datos',
-          'Servidor MCP publicado en el registro oficial de MCP',
+        kind: 'SaaS · Full stack',
+        pitch:
+          'Un escáner de tendencias por suscripción para 1.600 criptos, acciones y ETF que he diseñado, desarrollado y gestiono de principio a fin.',
+        story:
+          'Me ocupo de todas las capas: la app Angular, la base de datos y el back end serverless, la pipeline de datos en Python, los pagos, las notificaciones push y las releases. Los usuarios tienen escáner, gráficos, alertas, scripts propios y un conector de IA en un solo plan.',
+        highlights: [
+          {
+            lead: 'En directo donde importa',
+            text: 'Los precios cripto llegan en tiempo real desde los exchanges. Todo lo demás se actualiza solo cada 4 horas con tareas programadas, y avisa si alguna ejecución falla.',
+          },
+          {
+            lead: 'Protegido por CI',
+            text: 'Cada cambio pasa tests unitarios, de base de datos y de back end, flujos end-to-end en el navegador sobre el esquema real y análisis de seguridad antes de publicarse.',
+          },
+          {
+            lead: 'Bajo demanda en todo el stack',
+            text: 'Páginas, filas de las listas y datos de los gráficos se cargan solo cuando hacen falta, y los gráficos quedan en caché por ciclo de escaneo: reabrirlos no cuesta llamadas al servidor.',
+          },
+          {
+            lead: 'Listo para producción',
+            text: 'Suscripciones, acceso en dos pasos, cinco idiomas y un conector de IA público en el registro oficial de MCP.',
+          },
         ],
       },
       fiestavia: {
         name: 'Fiestavia',
-        kind: 'Web · Eventos locales',
-        text: 'Una guía de fiestas, conciertos y festivales de la Costa Blanca, en 7 idiomas.',
-        points: ['Front end en React 19', 'Cloudflare Pages y D1', 'Disponible en 7 idiomas'],
+        kind: 'Plataforma web · Full stack',
+        pitch:
+          'Todas las fiestas y eventos de la Costa Blanca en un solo sitio, en 7 idiomas, pensada para aparecer en Google y en las respuestas de IA.',
+        story:
+          'Construí el front end, el catálogo de eventos y su base de datos, la lógica en el edge y la automatización que lo mantiene al día. La visibilidad en buscadores e IA fue un objetivo desde el primer día.',
+        highlights: [
+          {
+            lead: 'SEO a escala',
+            text: 'Más de 1.600 páginas prerenderizadas en 7 idiomas, cada una con sus títulos, enlaces hreflang y datos estructurados de eventos.',
+          },
+          {
+            lead: 'GEO para búsqueda con IA',
+            text: 'Una guía llms.txt y reglas en el edge que permiten a los motores de respuesta de IA verificados leer y citar la web, y dejan fuera a crawlers de entrenamiento y scrapers.',
+          },
+          {
+            lead: 'Bajo demanda',
+            text: 'Cada página descarga solo los eventos que muestra y las fotos se cargan en lazy loading como WebP optimizados desde una caché de larga duración.',
+          },
+          {
+            lead: 'Funciona sola',
+            text: 'Los tests protegen cada despliegue, un proceso nocturno retira los eventos pasados y vuelve a publicar, y un barrido de locales propone eventos nuevos para revisar.',
+          },
+        ],
       },
       smartnotes: {
         name: 'SmartNotes',
         kind: 'App Android · Open source',
-        text: 'Notas de voz privadas con transcripción en el dispositivo. Sin cuenta y sin nube. Disponible en Google Play.',
-        points: [
-          'Ionic + Angular',
-          'Speech-to-text ONNX en el dispositivo, totalmente offline',
-          'Traducción offline e importación de documentos',
-          'Licencia MIT',
+        pitch:
+          'Notas de voz privadas, transcritas y traducidas en el móvil. Sin cuenta y sin nube.',
+        story:
+          'La llevé de la idea a Google Play yo solo: la app, los modelos en el dispositivo, la pipeline de releases y todo el proceso de publicación de Google.',
+        highlights: [
+          {
+            lead: 'IA offline',
+            text: 'El speech-to-text Whisper funciona en el dispositivo mediante ONNX, con traducción en el dispositivo. Nada sale del móvil.',
+          },
+          {
+            lead: 'Todo el proceso de Google',
+            text: 'Superó el closed test obligatorio de Play Console con 20 testers, y después la ficha de la tienda y la revisión de políticas para pasar a producción.',
+          },
+          {
+            lead: 'Publicada como un producto',
+            text: 'Las etiquetas de versión generan releases firmadas en CI. Ya va por la v1.7.0 tras varias releases, disponible en 178 países.',
+          },
+        ],
+      },
+      site: {
+        name: 'Esta web',
+        kind: 'Open source · Portfolio',
+        pitch:
+          'La página que estás leyendo: una app Angular 22 ligera y rápida, prerenderizada en tres idiomas y alojada gratis.',
+        story:
+          'Un código pequeño a propósito, para mostrar cómo me gusta trabajar: Angular moderno, tipado estricto y nada innecesario.',
+        highlights: [
+          {
+            lead: 'Angular moderno',
+            text: 'Change detection zoneless, signals y signal forms, sin librería de UI.',
+          },
+          {
+            lead: 'Prerenderizada',
+            text: 'Páginas estáticas en EN, IT y ES con hreflang, Open Graph y datos estructurados.',
+          },
+          {
+            lead: 'Recomendaciones moderadas',
+            text: 'Las reglas de la base de datos permiten enviar una recomendación, pero nunca publicarla.',
+          },
         ],
       },
       realestate: {
         name: 'Front end inmobiliario',
         kind: 'Demo',
-        text: 'App inmobiliaria responsive con datos simulados, Signal Store, lazy loading y Angular Material.',
-        points: [],
-      },
-      site: {
-        name: 'Esta web',
-        kind: 'Open source',
-        text: 'Angular 22 zoneless con signals y signal forms, prerenderizada en tres idiomas, recomendaciones moderadas en Supabase y alojada en Cloudflare.',
-        points: [],
+        pitch:
+          'App inmobiliaria responsive con datos simulados, Signal Store, lazy loading y Angular Material.',
+        story: '',
+        highlights: [],
       },
     },
   },

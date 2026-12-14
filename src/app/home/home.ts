@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../i18n/i18n';
 import { InfoTip } from '../info-tip/info-tip';
-import { profile, projects, skills, smallProjects, stages } from '../profile';
+import { featured, profile, projects, skills, smallProjects, stages } from '../profile';
 import { Reviews } from '../reviews/reviews';
 import { Seo } from '../seo';
 
@@ -18,6 +18,7 @@ export class Home {
   protected readonly cardLink = computed(() => ['/', this.i18n.lang(), 'card']);
   protected readonly profile = profile;
   protected readonly stages = stages;
+  protected readonly featured = featured;
   protected readonly projects = projects;
   protected readonly smallProjects = smallProjects;
   protected readonly skills = skills;

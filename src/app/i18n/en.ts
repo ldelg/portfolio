@@ -33,10 +33,10 @@ export const en = {
     route: 'The route so far',
     stops: [
       { year: '2016', place: 'London', what: 'Hotels' },
-      { year: '2020', place: 'Vienna', what: 'Customer care' },
-      { year: '2021', place: 'Barcelona', what: 'Angular dev' },
-      { year: '2024', place: 'Remote', what: 'Capgemini' },
-      { year: '2026', place: 'Today', what: 'Full stack · NTT DATA' },
+      { year: '2020', place: 'Vienna', what: 'Bitpanda · Customer care' },
+      { year: '2021', place: 'Barcelona', what: 'Bitpanda · Angular dev' },
+      { year: '2024', place: 'Remote', what: 'Capgemini · Senior web dev' },
+      { year: '2026', place: 'Today', what: 'NTT DATA · Full stack' },
     ],
     stats: [
       { value: '5+', label: 'years shipping Angular' },
@@ -115,50 +115,116 @@ export const en = {
   projects: {
     eyebrow: 'Projects',
     title: 'Things I build and run',
-    intro: 'Side products I design, build, ship and maintain end to end.',
+    intro:
+      'Products I own end to end: architecture, front end, back end, data pipelines, CI and real users.',
     visit: 'Visit site',
     source: 'Source code',
+    play: 'Google Play',
     more: 'Smaller projects',
     items: {
       assets: {
         name: 'Assets Scanner',
-        kind: 'SaaS · Market scanner',
-        text: 'Scans crypto, stocks and ETFs for technical setups, with charts, watchlists and alerts.',
-        points: [
-          'Angular 21 web app',
-          'Python scanner on scheduled jobs',
-          'Supabase for auth and data',
-          'MCP server listed in the official MCP Registry',
+        kind: 'SaaS · Full stack',
+        pitch:
+          'A subscription trend scanner for 1,600 crypto assets, stocks and ETFs that I designed, built and run end to end.',
+        story:
+          'I own every layer: the Angular app, the database and serverless back end, the Python data pipeline, billing, push alerts and releases. Users get a scanner, charts, alerts, their own scripts and an AI connector in one plan.',
+        highlights: [
+          {
+            lead: 'Live where it matters',
+            text: 'Crypto prices stream in real time from the exchanges. Everything else refreshes automatically every 4 hours through scheduled jobs, with an alert if a run ever fails.',
+          },
+          {
+            lead: 'Guarded by CI',
+            text: 'Every change runs unit, database and back-end tests, end-to-end browser flows against the real schema, and security scans before it can ship.',
+          },
+          {
+            lead: 'On demand across the stack',
+            text: 'Pages, list rows and chart data load only when needed, and charts are cached per scan cycle, so reopening one costs no server call.',
+          },
+          {
+            lead: 'Production grade',
+            text: 'Subscriptions, two-factor sign-in, five languages and a public AI connector listed in the official MCP Registry.',
+          },
         ],
       },
       fiestavia: {
         name: 'Fiestavia',
-        kind: 'Website · Local events',
-        text: 'A guide to festivals, concerts and fiestas on Spain’s Costa Blanca, in 7 languages.',
-        points: ['React 19 front end', 'Cloudflare Pages and D1', 'Available in 7 languages'],
+        kind: 'Web platform · Full stack',
+        pitch:
+          'Every fiesta and event on the Costa Blanca in one place, in 7 languages, built to be found on Google and in AI answers.',
+        story:
+          'I built the front end, the event catalogue and its database, the edge logic and the automation that keeps it current. Search and AI visibility were design goals from day one, not an afterthought.',
+        highlights: [
+          {
+            lead: 'SEO at scale',
+            text: 'Over 1,600 prerendered pages across 7 languages, each with its own titles, hreflang links and structured event data.',
+          },
+          {
+            lead: 'GEO for AI search',
+            text: 'An llms.txt guide and edge rules that let verified AI answer engines read and cite the site, while training crawlers and scrapers stay out.',
+          },
+          {
+            lead: 'On demand',
+            text: 'Each page fetches only the events it shows, and photos load lazily as optimised WebP from a long-lived cache.',
+          },
+          {
+            lead: 'Runs itself',
+            text: 'Tests gate every deploy, a nightly job retires past events and republishes, and a venue sweep proposes new events for review.',
+          },
+        ],
       },
       smartnotes: {
         name: 'SmartNotes',
         kind: 'Android app · Open source',
-        text: 'Private voice notes with on-device speech-to-text. No account, no cloud. Live on Google Play.',
-        points: [
-          'Ionic + Angular',
-          'On-device ONNX speech-to-text, fully offline',
-          'Offline translation and document import',
-          'MIT licensed',
+        pitch:
+          'Private voice notes, transcribed and translated on the phone. No account, no cloud.',
+        story:
+          'I took it from idea to Google Play on my own: the app, the on-device models, the release pipeline and Google’s full publishing process.',
+        highlights: [
+          {
+            lead: 'Offline AI',
+            text: 'Whisper speech-to-text runs on the device through ONNX, with on-device translation. Nothing leaves the phone.',
+          },
+          {
+            lead: 'Through Google’s process',
+            text: 'Passed the mandatory Play Console closed test with 20 testers, then store listing and policy review for production access.',
+          },
+          {
+            lead: 'Shipped like a product',
+            text: 'Version tags build signed releases in CI. Now on v1.7.0 after repeated releases, available in 178 countries.',
+          },
+        ],
+      },
+      site: {
+        name: 'This site',
+        kind: 'Open source · Portfolio',
+        pitch:
+          'The page you are reading: a lean, fast Angular 22 app, prerendered in three languages and hosted for free.',
+        story:
+          'A small codebase on purpose, to show how I like to build: modern Angular, strict types and nothing that is not needed.',
+        highlights: [
+          {
+            lead: 'Modern Angular',
+            text: 'Zoneless change detection, signals and signal forms, with no UI library.',
+          },
+          {
+            lead: 'Prerendered',
+            text: 'Static EN, IT and ES pages with hreflang, Open Graph and structured data.',
+          },
+          {
+            lead: 'Moderated reviews',
+            text: 'Database rules let visitors submit a recommendation but never publish one.',
+          },
         ],
       },
       realestate: {
         name: 'Real-estate front end',
         kind: 'Demo',
-        text: 'Responsive property app on mocked data, with Signal Store, lazy loading and Angular Material.',
-        points: [] as string[],
-      },
-      site: {
-        name: 'This site',
-        kind: 'Open source',
-        text: 'Zoneless Angular 22 with signals and signal forms, prerendered in three languages, moderated reviews on Supabase, hosted on Cloudflare.',
-        points: [] as string[],
+        pitch:
+          'Responsive property app on mocked data, with Signal Store, lazy loading and Angular Material.',
+        story: '',
+        highlights: [] as { lead: string; text: string }[],
       },
     },
   },
