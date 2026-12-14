@@ -1,6 +1,6 @@
 # portfolio
 
-Source of my personal site and interactive CV: career timeline, projects, recommendations and a digital business card, in English, Italian and Spanish.
+Source of my personal site and interactive CV: career timeline, projects, a downloadable CV and a digital business card, in English, Italian and Spanish.
 
 Built with Angular 22: standalone components, signals, signal forms and zoneless change detection. Every page is prerendered at build time, so the output is a plain static site.
 
@@ -8,7 +8,7 @@ Built with Angular 22: standalone components, signals, signal forms and zoneless
 
 - Angular 22, TypeScript (strict), SCSS
 - Static prerendering for `/en`, `/it`, `/es` and their `/card` and `/cv` pages
-- Supabase for moderated recommendations (optional)
+- Supabase for moderated recommendations (built, currently switched off)
 - Cloudflare Pages for hosting
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) for the QR code, rendered as inline SVG
 - Fraunces via [Fontsource](https://fontsource.org), self-hosted
@@ -80,6 +80,8 @@ export const environment = {
 Without Supabase settings the site still works: the recommendations section shows its empty state and the form explains that recommendations are not open yet.
 
 ## Recommendations with Supabase
+
+The recommendations section is built but not shown yet. To turn it on, add `<app-reviews id="reviews" class="section container" />` before the contact section in `home/home.html`, import `Reviews` in `home/home.ts` and add `'reviews'` to the sections in `header/header.ts`.
 
 1. Create a project at [supabase.com](https://supabase.com).
 2. Run the migration in `supabase/migrations`, either with the Supabase CLI (`supabase link` then `supabase db push`) or by pasting it into the SQL editor.

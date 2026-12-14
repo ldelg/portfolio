@@ -218,8 +218,8 @@ export const it: Dictionary = {
             text: 'Pagine statiche in EN, IT ed ES con hreflang, Open Graph e dati strutturati.',
           },
           {
-            lead: 'Referenze moderate',
-            text: 'Le regole del database permettono di inviare una referenza ma mai di pubblicarla.',
+            lead: 'Un’unica fonte',
+            text: 'I PDF del CV e il biglietto da visita nascono dagli stessi dati delle pagine.',
           },
         ],
       },

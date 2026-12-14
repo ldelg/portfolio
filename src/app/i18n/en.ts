@@ -216,8 +216,8 @@ export const en = {
             text: 'Static EN, IT and ES pages with hreflang, Open Graph and structured data.',
           },
           {
-            lead: 'Moderated reviews',
-            text: 'Database rules let visitors submit a recommendation but never publish one.',
+            lead: 'One source of truth',
+            text: 'The CV PDFs and the business card are generated from the same data as the pages.',
           },
         ],
       },

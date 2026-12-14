@@ -50,7 +50,7 @@ export const projects = [
   {
     id: 'site',
     links: [{ kind: 'source', href: 'https://github.com/ldelg/portfolio' }],
-    stack: ['Angular 22', 'TypeScript', 'Signals', 'Prerendering', 'Row-level security'],
+    stack: ['Angular 22', 'TypeScript', 'Signals', 'Prerendering', 'Zoneless'],
   },
 ] as const;
 

@@ -12,7 +12,7 @@ export class Header {
   protected readonly i18n = inject(I18n);
   protected readonly langs = langs;
   protected readonly langNames = langNames;
-  protected readonly sections = ['journey', 'projects', 'skills', 'reviews', 'contact'] as const;
+  protected readonly sections = ['journey', 'projects', 'skills', 'contact'] as const;
   private readonly router = inject(Router);
   private readonly root = inject(DOCUMENT).documentElement;
 

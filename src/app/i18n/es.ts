@@ -218,8 +218,8 @@ export const es: Dictionary = {
             text: 'Páginas estáticas en EN, IT y ES con hreflang, Open Graph y datos estructurados.',
           },
           {
-            lead: 'Recomendaciones moderadas',
-            text: 'Las reglas de la base de datos permiten enviar una recomendación, pero nunca publicarla.',
+            lead: 'Una sola fuente',
+            text: 'Los PDF del CV y la tarjeta de visita salen de los mismos datos que las páginas.',
           },
         ],
       },

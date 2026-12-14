@@ -3,12 +3,11 @@ import { RouterLink } from '@angular/router';
 import { I18n } from '../i18n/i18n';
 import { InfoTip } from '../info-tip/info-tip';
 import { featured, profile, projects, skills, smallProjects, stages } from '../profile';
-import { Reviews } from '../reviews/reviews';
 import { Seo } from '../seo';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, InfoTip, Reviews],
+  imports: [RouterLink, InfoTip],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
