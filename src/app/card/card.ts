@@ -47,6 +47,7 @@ export class Card {
           `EMAIL;TYPE=INTERNET:${profile.email}`,
           `URL:${this.url()}`,
           `X-SOCIALPROFILE;TYPE=linkedin:${profile.linkedin}`,
+          `X-SOCIALPROFILE;TYPE=github:${profile.github}`,
           'ADR;TYPE=WORK:;;;;;;Spain',
           'END:VCARD',
         ].join('\r\n'),

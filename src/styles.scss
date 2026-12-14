@@ -16,6 +16,7 @@
   --accent-soft: #f2dcd2;
   --on-accent: #fff;
   --danger: #b42318;
+  --ok: #2f8a4e;
   --shadow: 0 24px 50px -28px rgb(70 40 20 / 35%);
   --contact-bg: #1f1b16;
   --contact-ink: #f4efe6;
@@ -33,6 +34,7 @@
   --accent-soft: #3b231a;
   --on-accent: #1a0f0a;
   --danger: #ff8a7a;
+  --ok: #5ccf86;
   --shadow: 0 24px 50px -28px rgb(0 0 0 / 70%);
   --contact-bg: #221b15;
   --contact-ink: #efe8dc;
@@ -106,6 +108,7 @@ a {
 
 .eyebrow {
   margin: 0;
+  text-wrap: balance;
   color: var(--accent);
   font-size: 0.78rem;
   font-weight: 700;
@@ -204,7 +207,11 @@ a {
 }
 
 @media print {
-  body:has(app-card) :is(app-header, .footer, .skip) {
+  body:has(app-card, app-cv) :is(app-header, .footer, .skip) {
     display: none;
+  }
+
+  body:has(app-cv) {
+    background: #fff;
   }
 }

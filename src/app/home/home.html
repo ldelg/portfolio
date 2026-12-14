@@ -1,5 +1,6 @@
 <section class="hero container">
   <div class="hero-copy">
+    <p class="status"><span class="dot" aria-hidden="true"></span>{{ t().hero.open }}</p>
     <p class="eyebrow">{{ t().hero.role }}</p>
     <h1>Luca <em>Del Grosso</em></h1>
     <p class="lead">{{ t().hero.lead }}</p>
@@ -7,6 +8,7 @@
     <div class="actions">
       <a class="button" [routerLink]="[]" fragment="projects">{{ t().hero.work }}</a>
       <a class="button ghost" [routerLink]="[]" fragment="contact">{{ t().hero.contact }}</a>
+      <a class="button ghost" [href]="cvFile()" download>{{ t().hero.cv }} ↓</a>
       <a class="text-link" [routerLink]="cardLink()">{{ t().hero.card }} →</a>
     </div>
   </div>
@@ -251,6 +253,10 @@
       <a class="button" [href]="profile.linkedin" target="_blank" rel="noopener"
         >{{ t().contact.linkedin }} ↗</a
       >
+      <a class="button ghost" [href]="profile.github" target="_blank" rel="noopener"
+        >{{ t().contact.github }} ↗</a
+      >
+      <a class="button ghost" [href]="cvFile()" download>{{ t().hero.cv }} ↓</a>
       <a class="button ghost" [routerLink]="cardLink()">{{ t().contact.card }}</a>
     </div>
   </div>

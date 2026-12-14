@@ -2,6 +2,7 @@ import type { Dictionary } from './en';
 
 export const es: Dictionary = {
   meta: {
+    cvTitle: 'Luca Del Grosso · CV',
     title: 'Luca Del Grosso · Senior Software Engineer (Angular)',
     description:
       'Ingeniero full stack en España. Angular, TypeScript y Java Spring, desde plataformas de pago enterprise hasta productos propios.',
@@ -24,7 +25,9 @@ export const es: Dictionary = {
     home: 'Inicio',
   },
   hero: {
-    role: 'Senior Software Engineer · Full Stack (Angular)',
+    open: 'Abierto a nuevas oportunidades',
+    cv: 'Descargar CV',
+    role: 'Senior Software Engineer · Full Stack (Angular)',
     location: 'Con base en España',
     lead: 'Desarrollo front ends en Angular rápidos y mantenibles, y los servicios que hay detrás: desde plataformas de pago enterprise hasta productos que gestiono yo mismo.',
     story:
@@ -290,11 +293,24 @@ export const es: Dictionary = {
     },
   },
   contact: {
+    github: 'GitHub',
     eyebrow: 'Contacto',
     title: 'Hablemos',
     text: 'Abierto a puestos interesantes, proyectos freelance y una buena conversación sobre Angular. El email es la forma más rápida de contactarme.',
     linkedin: 'Conecta en LinkedIn',
     card: 'Tarjeta de visita digital',
+  },
+  cv: {
+    summaryTitle: 'Perfil',
+    summary:
+      'Senior Software Engineer con más de 5 años de Angular en producción, ahora full stack en una plataforma de pagos enterprise activa en más de 30 mercados. Llevo mis propios productos de principio a fin, desde la arquitectura y las pipelines de datos hasta la CI, el SEO y los usuarios reales. Me pasé al software tras cuatro años en hostelería en Londres y trabajo con soltura en inglés, italiano y español.',
+    experienceTitle: 'Experiencia',
+    projectsTitle: 'Proyectos destacados',
+    site: {
+      name: 'Portfolio',
+      pitch:
+        'Mi web de CV: una app Angular 22 ligera, prerenderizada en tres idiomas, con este PDF generado a partir de los mismos datos.',
+    },
   },
   card: {
     title: 'Tarjeta de visita',

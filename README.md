@@ -7,7 +7,7 @@ Built with Angular 22: standalone components, signals, signal forms and zoneless
 ## Stack
 
 - Angular 22, TypeScript (strict), SCSS
-- Static prerendering for `/en`, `/it`, `/es` and their `/card` pages
+- Static prerendering for `/en`, `/it`, `/es` and their `/card` and `/cv` pages
 - Supabase for moderated recommendations (optional)
 - Cloudflare Pages for hosting
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) for the QR code, rendered as inline SVG
@@ -30,6 +30,7 @@ The dev server runs on http://localhost:4200.
 | `npm run build`     | Production build with prerendering into `dist/` |
 | `npm run lint`      | ESLint (angular-eslint)                         |
 | `npm run typecheck` | TypeScript check without emitting               |
+| `npm run cv`        | Regenerate the CV PDFs in `public/cv`           |
 | `npm run preview`   | Serve the build locally with Wrangler           |
 | `npm run deploy`    | Deploy the build to Cloudflare Pages            |
 
@@ -42,13 +43,25 @@ src/app
 ├── home/        hero, journey, projects, skills, background, contact
 ├── reviews/     recommendations list and the signal form to submit one
 ├── card/        business card with vCard download, QR code and print layout
+├── cv/          one-page printable CV, the source of the PDF downloads
 ├── root/        language picker for /, which also redirects by browser language
 ├── profile.ts   language-independent data (links, stacks, skills)
 └── seo.ts       title, meta, Open Graph, hreflang and Person JSON-LD per page
+scripts/cv.mjs        prints each /cv page to PDF with headless Chrome
 supabase/migrations   reviews table and row level security
 ```
 
 Copy lives in `src/app/i18n`. The English dictionary defines the shape, so a missing key in Italian or Spanish is a type error.
+
+## CV PDFs
+
+The downloadable CVs in `public/cv` are printed from the prerendered `/en/cv`, `/it/cv` and `/es/cv` pages, so they use the same dictionaries and `profile.ts` as the site. After changing any of that copy, run:
+
+```bash
+npm run cv
+```
+
+It builds the site, serves the output locally, prints each language to A4 with headless Chrome and builds again so the new files are included. It expects `google-chrome` on the PATH; set `CHROME_BIN` to use another Chromium-based browser.
 
 ## Configuration
 

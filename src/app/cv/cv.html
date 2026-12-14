@@ -1,0 +1,101 @@
+<article class="cv">
+  <header class="head">
+    <h1>{{ profile.name }}</h1>
+    <p class="role">{{ t().hero.role }} · {{ t().hero.location }}</p>
+    <ul class="contacts">
+      <li>
+        <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      </li>
+      <li>
+        <a [href]="profile.linkedin">{{ bare(profile.linkedin) }}</a>
+      </li>
+      <li>
+        <a [href]="profile.github">{{ bare(profile.github) }}</a>
+      </li>
+      <li>
+        <a [href]="'https://' + site()">{{ site() }}</a>
+      </li>
+    </ul>
+  </header>
+
+  <div class="columns">
+    <div class="main">
+      <section>
+        <h2>{{ t().cv.summaryTitle }}</h2>
+        <p>{{ t().cv.summary }}</p>
+      </section>
+
+      <section>
+        <h2>{{ t().cv.experienceTitle }}</h2>
+        @for (stage of stages; track stage.id) {
+          @let s = t().journey.stages[stage.id];
+          <div class="job">
+            <div class="job-head">
+              <h3>{{ s.role }} · {{ s.org }}</h3>
+              <span>{{ s.period }}</span>
+            </div>
+            <p class="place">{{ s.place }}</p>
+            <p>{{ s.text }}</p>
+            @if (s.points.length) {
+              <ul>
+                @for (point of s.points; track point) {
+                  <li>{{ point }}</li>
+                }
+              </ul>
+            }
+          </div>
+        }
+      </section>
+
+      <section>
+        <h2>{{ t().cv.projectsTitle }}</h2>
+        @for (project of projects; track project.id) {
+          @let p = project.id === 'site' ? t().cv.site : t().projects.items[project.id];
+          <p class="project">
+            <strong>{{ p.name }}</strong> · {{ p.pitch }}
+            <a [href]="project.href">{{ bare(project.href) }}</a>
+          </p>
+        }
+      </section>
+    </div>
+
+    <aside class="side">
+      <section>
+        <h2>{{ t().skills.eyebrow }}</h2>
+        @for (group of skills; track group.id) {
+          <h3>{{ t().skills.groups[group.id] }}</h3>
+          <p>{{ group.items.join(', ') }}</p>
+        }
+      </section>
+
+      <section>
+        <h2>{{ t().credentials.certsTitle }}</h2>
+        @for (cert of t().credentials.certs; track cert.name) {
+          <p>
+            <strong>{{ cert.name }}</strong><br />{{ cert.issuer }} · {{ cert.date }}
+          </p>
+        }
+      </section>
+
+      <section>
+        <h2>{{ t().credentials.educationTitle }}</h2>
+        <p>
+          <strong>{{ t().credentials.education.school }}</strong><br />{{
+            t().credentials.education.degree
+          }}
+          ·
+          {{ t().credentials.education.years }}
+        </p>
+      </section>
+
+      <section>
+        <h2>{{ t().credentials.languagesTitle }}</h2>
+        @for (language of t().credentials.languages; track language.name) {
+          <p>
+            <strong>{{ language.name }}</strong> · {{ language.level }}
+          </p>
+        }
+      </section>
+    </aside>
+  </div>
+</article>

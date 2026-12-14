@@ -1,5 +1,6 @@
 export const en = {
   meta: {
+    cvTitle: 'Luca Del Grosso · CV',
     title: 'Luca Del Grosso · Senior Software Engineer (Angular)',
     description:
       'Full-stack engineer based in Spain. Angular, TypeScript and Java Spring, from enterprise payment platforms to products I run myself.',
@@ -22,7 +23,9 @@ export const en = {
     home: 'Home',
   },
   hero: {
-    role: 'Senior Software Engineer · Full Stack (Angular)',
+    open: 'Open to opportunities',
+    cv: 'Download CV',
+    role: 'Senior Software Engineer · Full Stack (Angular)',
     location: 'Based in Spain',
     lead: 'I build fast, maintainable Angular front ends and the services behind them, from enterprise payment platforms to products I run myself.',
     story:
@@ -289,11 +292,24 @@ export const en = {
     } as Record<string, string>,
   },
   contact: {
+    github: 'GitHub',
     eyebrow: 'Contact',
     title: 'Let’s talk',
     text: 'Open to interesting roles, freelance work and a good conversation about Angular. Email is the quickest way to reach me.',
     linkedin: 'Connect on LinkedIn',
     card: 'Digital business card',
+  },
+  cv: {
+    summaryTitle: 'Profile',
+    summary:
+      'Senior Software Engineer with 5+ years of Angular in production, now full stack on an enterprise payment platform live in 30+ markets. I own my own products end to end, from architecture and data pipelines to CI, SEO and real users. I moved into software after four years in London hospitality and work fluently in English, Italian and Spanish.',
+    experienceTitle: 'Experience',
+    projectsTitle: 'Selected projects',
+    site: {
+      name: 'Portfolio',
+      pitch:
+        'My CV site: a lean Angular 22 app, prerendered in three languages, with this PDF generated from the same data.',
+    },
   },
   card: {
     title: 'Business card',

@@ -2,6 +2,7 @@ import type { Dictionary } from './en';
 
 export const it: Dictionary = {
   meta: {
+    cvTitle: 'Luca Del Grosso · CV',
     title: 'Luca Del Grosso · Senior Software Engineer (Angular)',
     description:
       'Full stack engineer in Spagna. Angular, TypeScript e Java Spring, dalle piattaforme di pagamento enterprise ai prodotti che gestisco in prima persona.',
@@ -24,7 +25,9 @@ export const it: Dictionary = {
     home: 'Home',
   },
   hero: {
-    role: 'Senior Software Engineer · Full Stack (Angular)',
+    open: 'Aperto a nuove opportunità',
+    cv: 'Scarica il CV',
+    role: 'Senior Software Engineer · Full Stack (Angular)',
     location: 'Vivo in Spagna',
     lead: 'Sviluppo front end Angular veloci e manutenibili e i servizi che ci stanno dietro: dalle piattaforme di pagamento enterprise ai prodotti che gestisco in prima persona.',
     story:
@@ -292,11 +295,24 @@ export const it: Dictionary = {
     },
   },
   contact: {
+    github: 'GitHub',
     eyebrow: 'Contatti',
     title: 'Parliamone',
     text: 'Aperto a ruoli interessanti, collaborazioni freelance e a una bella chiacchierata su Angular. L’email è il modo più veloce per raggiungermi.',
     linkedin: 'Collegati su LinkedIn',
     card: 'Biglietto da visita digitale',
+  },
+  cv: {
+    summaryTitle: 'Profilo',
+    summary:
+      'Senior Software Engineer con oltre 5 anni di Angular in produzione, oggi full stack su una piattaforma di pagamenti enterprise attiva in oltre 30 mercati. Seguo i miei prodotti dall’inizio alla fine, dall’architettura e dalle pipeline di dati alla CI, alla SEO e agli utenti reali. Sono passato al software dopo quattro anni nell’hotellerie a Londra e lavoro in inglese, italiano e spagnolo.',
+    experienceTitle: 'Esperienza',
+    projectsTitle: 'Progetti principali',
+    site: {
+      name: 'Portfolio',
+      pitch:
+        'Il mio sito CV: un’app Angular 22 essenziale, prerenderizzata in tre lingue, con questo PDF generato dagli stessi dati.',
+    },
   },
   card: {
     title: 'Biglietto da visita',

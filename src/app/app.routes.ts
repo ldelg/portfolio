@@ -18,6 +18,7 @@ export const routes: Routes = [
     children: [
       { path: '', component: Home },
       { path: 'card', loadComponent: card },
+      { path: 'cv', loadComponent: () => import('./cv/cv').then((m) => m.Cv) },
     ],
   },
   { path: '**', redirectTo: '' },

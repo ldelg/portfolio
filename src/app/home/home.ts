@@ -16,6 +16,7 @@ export class Home {
   protected readonly i18n = inject(I18n);
   protected readonly t = this.i18n.t;
   protected readonly cardLink = computed(() => ['/', this.i18n.lang(), 'card']);
+  protected readonly cvFile = computed(() => `/cv/luca-del-grosso-cv-${this.i18n.lang()}.pdf`);
   protected readonly profile = profile;
   protected readonly stages = stages;
   protected readonly featured = featured;

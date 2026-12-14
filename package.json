@@ -8,7 +8,8 @@
     "lint": "ng lint",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "preview": "npx wrangler pages dev dist/portfolio/browser",
-    "deploy": "npx wrangler pages deploy"
+    "deploy": "npx wrangler pages deploy",
+    "cv": "ng build && node scripts/cv.mjs && ng build"
   },
   "private": true,
   "packageManager": "npm@11.21.1",
