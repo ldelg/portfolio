@@ -2,7 +2,7 @@ export const profile = {
   name: 'Luca Del Grosso',
   title: 'Senior Software Engineer',
   email: 'ldelg@proton.me',
-  linkedin: 'https://www.linkedin.com/in/luca-del-grosso-432a201a0/',
+  linkedin: 'https://www.linkedin.com/in/luca-del-grosso/',
   github: 'https://github.com/ldelg',
   repo: 'https://github.com/ldelg/portfolio',
 };
