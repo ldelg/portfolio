@@ -1,0 +1,221 @@
+<section class="hero container">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ t().hero.role }}</p>
+    <h1>Luca <em>Del Grosso</em></h1>
+    <p class="lead">{{ t().hero.lead }}</p>
+    <p class="story">{{ t().hero.story }}</p>
+    <div class="actions">
+      <a class="button" [routerLink]="[]" fragment="projects">{{ t().hero.work }}</a>
+      <a class="button ghost" [routerLink]="[]" fragment="contact">{{ t().hero.contact }}</a>
+      <a class="text-link" [routerLink]="cardLink()">{{ t().hero.card }} →</a>
+    </div>
+  </div>
+
+  <aside class="ticket" [attr.aria-label]="t().hero.route">
+    <div class="ticket-head">
+      <span>{{ t().hero.route }}</span>
+      <span class="pin">{{ t().hero.location }}</span>
+    </div>
+    <ol class="stops">
+      @for (stop of t().hero.stops; track stop.year; let last = $last) {
+        <li [class.here]="last">
+          <span class="year">{{ stop.year }}</span>
+          <span class="city">{{ stop.place }}</span>
+          <span class="what">{{ stop.what }}</span>
+        </li>
+      }
+    </ol>
+    <dl class="stats">
+      @for (stat of t().hero.stats; track stat.label) {
+        <div>
+          <dt>{{ stat.value }}</dt>
+          <dd>{{ stat.label }}</dd>
+        </div>
+      }
+    </dl>
+  </aside>
+</section>
+
+<section id="journey" class="section container">
+  <header class="section-head reveal">
+    <p class="eyebrow">{{ t().journey.eyebrow }}</p>
+    <h2>{{ t().journey.title }}</h2>
+    <p>
+      {{ t().journey.intro }}
+      <app-info-tip [text]="t().journey.tip" />
+    </p>
+  </header>
+
+  <ol class="journey">
+    @for (stage of stages; track stage.id; let first = $first) {
+      @let s = t().journey.stages[stage.id];
+      <li class="stage reveal" [class.current]="first">
+        <div class="when">
+          <span>{{ s.period }}</span>
+          <small>{{ s.place }}</small>
+        </div>
+        <article class="stage-card">
+          <header>
+            @if (first) {
+              <span class="badge">{{ t().journey.now }}</span>
+            }
+            <h3>{{ s.role }}</h3>
+            <p class="org">{{ s.org }}</p>
+          </header>
+          <p>{{ s.text }}</p>
+          @if (s.points.length) {
+            <ul class="points">
+              @for (point of s.points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          }
+          @if (stage.stack.length) {
+            <ul class="chips">
+              @for (tag of stage.stack; track tag) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+          }
+        </article>
+      </li>
+    }
+  </ol>
+</section>
+
+<section id="projects" class="section band">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">{{ t().projects.eyebrow }}</p>
+      <h2>{{ t().projects.title }}</h2>
+      <p>{{ t().projects.intro }}</p>
+    </header>
+
+    <div class="projects">
+      @for (project of projects; track project.id; let i = $index) {
+        @let p = t().projects.items[project.id];
+        <article class="project reveal">
+          <span class="index" aria-hidden="true">0{{ i + 1 }}</span>
+          <p class="kind">{{ p.kind }}</p>
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.text }}</p>
+          <ul class="points">
+            @for (point of p.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+          <ul class="chips">
+            @for (tag of project.stack; track tag) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+          <div class="links">
+            @if (project.url) {
+              <a [href]="project.url" target="_blank" rel="noopener">{{ t().projects.visit }} ↗</a>
+            }
+            @if (project.repo) {
+              <a [href]="project.repo" target="_blank" rel="noopener"
+                >{{ t().projects.source }} ↗</a
+              >
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <h3 class="more reveal">{{ t().projects.more }}</h3>
+    <div class="small-projects">
+      @for (project of smallProjects; track project.id) {
+        @let p = t().projects.items[project.id];
+        <a class="small reveal" [href]="project.repo" target="_blank" rel="noopener">
+          <span class="kind">{{ p.kind }}</span>
+          <strong>{{ p.name }} ↗</strong>
+          <span>{{ p.text }}</span>
+          <ul class="chips">
+            @for (tag of project.stack; track tag) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section container">
+  <header class="section-head reveal">
+    <p class="eyebrow">{{ t().skills.eyebrow }}</p>
+    <h2>{{ t().skills.title }}</h2>
+  </header>
+  <div class="skills">
+    @for (group of skills; track group.id) {
+      <div class="skill-group reveal">
+        <h3>{{ t().skills.groups[group.id] }}</h3>
+        <ul class="chips">
+          @for (skill of group.items; track skill) {
+            <li>{{ skill }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>
+
+<section id="credentials" class="section container">
+  <header class="section-head reveal">
+    <p class="eyebrow">{{ t().credentials.eyebrow }}</p>
+    <h2>{{ t().credentials.title }}</h2>
+  </header>
+  <div class="credentials">
+    <div class="reveal">
+      <h3>{{ t().credentials.certsTitle }}</h3>
+      <ul class="list">
+        @for (cert of t().credentials.certs; track cert.name) {
+          <li>
+            <strong>{{ cert.name }}</strong>
+            <span>{{ cert.issuer }} · {{ cert.date }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+    <div class="reveal">
+      <h3>{{ t().credentials.educationTitle }}</h3>
+      <ul class="list">
+        <li>
+          <strong>{{ t().credentials.education.school }}</strong>
+          <span
+            >{{ t().credentials.education.degree }} · {{ t().credentials.education.years }}</span
+          >
+        </li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <h3>{{ t().credentials.languagesTitle }}</h3>
+      <ul class="list">
+        @for (language of t().credentials.languages; track language.name) {
+          <li>
+            <strong>{{ language.name }}</strong>
+            <span>{{ language.level }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<app-reviews id="reviews" class="section container" />
+
+<section id="contact" class="section contact">
+  <div class="container reveal">
+    <p class="eyebrow">{{ t().contact.eyebrow }}</p>
+    <h2>{{ t().contact.title }}</h2>
+    <p>{{ t().contact.text }}</p>
+    <a class="email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    <div class="actions">
+      <a class="button" [href]="profile.linkedin" target="_blank" rel="noopener"
+        >{{ t().contact.linkedin }} ↗</a
+      >
+      <a class="button ghost" [routerLink]="cardLink()">{{ t().contact.card }}</a>
+    </div>
+  </div>
+</section>
